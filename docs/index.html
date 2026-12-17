@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vesper Transcript</title>
-<meta name="description" content="La lecture d'une page web par un lecteur d'écran virtuel, ligne par ligne, avec les points à vérifier. Outil libre à lancer sur votre ordinateur.">
+<meta name="description" data-i18n-attr="content:meta_desc" content="La lecture d'une page web par un lecteur d'écran virtuel, ligne par ligne, avec les points à vérifier. Outil libre à lancer sur votre ordinateur.">
 <link rel="canonical" href="https://transcript.vesperlab.dev/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -14,9 +14,10 @@
 <link rel="stylesheet" href="assets/vesper-nav/vesper-nav.css">
 <link rel="stylesheet" href="transcript.css">
 <script src="assets/vesper-nav/vesper-nav.js" defer></script>
+<script src="i18n.js" defer></script>
 </head>
 <body>
-<div class="skip-links"><a href="#contenu">Aller au contenu</a></div>
+<div class="skip-links"><a href="#contenu" data-i18n="skip_docs">Aller au contenu</a></div>
 <!-- vesper-nav:start — en-tête partagé, GÉNÉRÉ par ~/Desktop/vesper-nav. Ne pas modifier ici. -->
 <header class="vl-header" id="vl-header" data-vl-theme-key="vl-theme">
   <div class="vl-header__inner">
@@ -38,7 +39,7 @@
             <li><a href="https://toolkit.vesperlab.dev/" data-vl="toolkit" data-vl-href="toolkit">Toolkit</a></li>
             <li><a href="https://compass.vesperlab.dev/" data-vl="compass" data-vl-href="compass">Compass</a></li>
             <li><a href="https://toolkit.vesperlab.dev/scan-results.html" data-vl="viewer" data-vl-href="viewer">Viewer</a></li>
-            <li><a href="https://transcript.vesperlab.dev/" data-vl="transcript" data-vl-href="transcript" aria-current="page">Transcript</a></li>
+            <li><a href="https://transcript.vesperlab.dev/?lang=fr" data-vl="transcript" data-vl-href="transcript" aria-current="page">Transcript</a></li>
           </ul>
         </li>
         <li class="vl-group">
@@ -52,6 +53,7 @@
         </ul>
       </nav>
       <div class="vl-tools">
+        <a class="vl-lang" href="?lang=en" lang="en" hreflang="en" aria-label="en, English version">en</a>
         <button type="button" class="vl-theme" aria-label="Passer au thème clair"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3"><circle cx="24" cy="24" r="16"/><path d="M24 8a16 16 0 0 1 0 32z" fill="currentColor" stroke="none"/></svg></button>
 
       </div>
@@ -61,61 +63,61 @@
 <!-- vesper-nav:end -->
 
 <div class="vl-title">
-  <p class="vl-title__kicker">Simulateur de lecteur d'écran</p>
+  <p class="vl-title__kicker" data-i18n="kicker">Simulateur de lecteur d'écran</p>
   <h1>Transcript</h1>
-  <p class="vl-title__lead">La lecture d'une page, ligne par ligne, telle qu'un lecteur d'écran l'annonce, avec les points à vérifier repérés au passage.</p>
+  <p class="vl-title__lead" data-i18n="lead">La lecture d'une page, ligne par ligne, telle qu'un lecteur d'écran l'annonce, avec les points à vérifier repérés au passage.</p>
 </div>
 
 <main id="contenu" class="tr-main">
   <section class="tr-info" aria-labelledby="titre-info">
-    <h2 id="titre-info">À propos de cet outil</h2>
-    <p>Vesper Transcript a été créé grâce au <a href="https://github.com/guidepup/virtual-screen-reader" target="_blank" rel="noopener">lecteur d'écran virtuel de Guidepup</a>, une bibliothèque libre qui lit l'arbre d'accessibilité d'une page et écrit les phrases qu'un lecteur d'écran annoncerait.</p>
-    <p><strong>Utilisation :</strong> Un Chrome sans fenêtre charge la page et exécute son JavaScript. Le lecteur virtuel la parcourt ensuite élément par élément, du début à la fin. L'outil repère au passage quelques points à vérifier : titres, champs, boutons, liens, images, repères et tableaux.</p>
+    <h2 id="titre-info" data-i18n="about_h">À propos de cet outil</h2>
+    <p data-i18n-html="about_p1">Vesper Transcript a été créé grâce au <a href="https://github.com/guidepup/virtual-screen-reader" target="_blank" rel="noopener">lecteur d'écran virtuel de Guidepup</a>, une bibliothèque libre qui lit l'arbre d'accessibilité d'une page et écrit les phrases qu'un lecteur d'écran annoncerait.</p>
+    <p data-i18n-html="about_p2"><strong>Utilisation :</strong> Un Chrome sans fenêtre charge la page et exécute son JavaScript. Le lecteur virtuel la parcourt ensuite élément par élément, du début à la fin. L'outil repère au passage quelques points à vérifier : titres, champs, boutons, liens, images, repères et tableaux.</p>
 
     <div class="tr-details">
-      <button type="button" class="tr-disc-btn" id="disc-limites" aria-expanded="false" aria-controls="panel-limites"><span>Limites : ce que cette transcription ne remplace pas</span><svg class="tr-chev" width="16" height="16" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M256,5.333C114.88,5.333,0,117.76,0,256s114.88,250.667,256,250.667S512,394.24,512,256S397.12,5.333,256,5.333z M256,485.333C126.613,485.333,21.333,382.4,21.333,256S126.613,26.667,256,26.667S490.667,129.493,490.667,256 S385.387,485.333,256,485.333z"/><path d="M401.6,178.453c-4.8-3.733-11.52-3.093-15.253,1.493L256,340.373L125.653,179.947c-3.733-4.587-10.453-5.227-15.04-1.493 s-5.227,10.453-1.493,15.04L247.787,364.16c3.733,4.587,10.453,5.227,15.04,1.6c0.533-0.427,1.067-0.96,1.6-1.6l138.667-170.667 C406.827,188.907,406.08,182.187,401.6,178.453z"/></svg></button>
+      <button type="button" class="tr-disc-btn" id="disc-limites" aria-expanded="false" aria-controls="panel-limites"><span data-i18n="limits_btn">Limites : ce que cette transcription ne remplace pas</span><svg class="tr-chev" width="16" height="16" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M256,5.333C114.88,5.333,0,117.76,0,256s114.88,250.667,256,250.667S512,394.24,512,256S397.12,5.333,256,5.333z M256,485.333C126.613,485.333,21.333,382.4,21.333,256S126.613,26.667,256,26.667S490.667,129.493,490.667,256 S385.387,485.333,256,485.333z"/><path d="M401.6,178.453c-4.8-3.733-11.52-3.093-15.253,1.493L256,340.373L125.653,179.947c-3.733-4.587-10.453-5.227-15.04-1.493 s-5.227,10.453-1.493,15.04L247.787,364.16c3.733,4.587,10.453,5.227,15.04,1.6c0.533-0.427,1.067-0.96,1.6-1.6l138.667-170.667 C406.827,188.907,406.08,182.187,401.6,178.453z"/></svg></button>
       <div class="tr-details__body" id="panel-limites" hidden>
-        <p><strong>Cette transcription ne remplace pas un test manuel au lecteur d'écran</strong> et n'a pas vocation à remplacer une vérification humaine. Elle montre ce que l'arbre d'accessibilité annonce, pas la voix exacte de VoiceOver, NVDA ou JAWS.</p>
+        <p data-i18n-html="limits_p1"><strong>Cette transcription ne remplace pas un test manuel au lecteur d'écran</strong> et n'a pas vocation à remplacer une vérification humaine. Elle montre ce que l'arbre d'accessibilité annonce, pas la voix exacte de VoiceOver, NVDA ou JAWS.</p>
         <ul>
-          <li>La page est lue dans un seul état, sans menu ouvert ni fenêtre modale.</li>
-          <li>Le contenu des iframes n'est pas lu, ni celui des pages derrière une connexion.</li>
-          <li>Les points à vérifier sont des pistes, pas des verdicts de conformité.</li>
+          <li data-i18n="limits_li1">La page est lue dans un seul état, sans menu ouvert ni fenêtre modale.</li>
+          <li data-i18n="limits_li2">Le contenu des iframes n'est pas lu, ni celui des pages derrière une connexion.</li>
+          <li data-i18n="limits_li3">Les points à vérifier sont des pistes, pas des verdicts de conformité.</li>
         </ul>
-        <p>Cet outil devrait toujours être utilisé en parallèle d'un test manuel guidé<!-- RESSOURCE À AJOUTER ICI (lien vers un guide de test manuel) -->, idéalement mené par une personne concernée, ou d'un <a href="https://vesperlab.dev/diagnostic-accessibilite/">diagnostic professionnel</a>.</p>
+        <p data-i18n-html="limits_p2">Cet outil devrait toujours être utilisé en parallèle d'un test manuel guidé, idéalement mené par une personne concernée, ou d'un <a href="https://vesperlab.dev/diagnostic-accessibilite/">diagnostic professionnel</a>.</p>
       </div>
     </div>
   </section>
 
   <section class="tr-info" aria-labelledby="titre-installer">
-    <h2 id="titre-installer">Installer et lancer</h2>
-    <p>Transcript tourne sur votre ordinateur, dans votre navigateur. Les adresses que vous lisez ne passent par aucun serveur de Vesper Lab.</p>
+    <h2 id="titre-installer" data-i18n="install_h">Installer et lancer</h2>
+    <p data-i18n="install_p1">Transcript tourne sur votre ordinateur, dans votre navigateur. Les adresses que vous lisez ne passent par aucun serveur de Vesper Lab.</p>
 
-    <h3>Avant de commencer</h3>
+    <h3 data-i18n="install_avant">Avant de commencer</h3>
     <ul>
-      <li><a href="https://www.google.com/chrome/" target="_blank" rel="noopener">Google Chrome</a>, installé sur l'ordinateur.</li>
-      <li><a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js</a>, en version 22.22, 24.15 ou 26 et suivantes.</li>
-      <li>Git, ou le dépôt téléchargé en ZIP depuis <a href="https://github.com/VesperLab-A11Y/Vesper-Transcript" target="_blank" rel="noopener">GitHub</a>.</li>
+      <li data-i18n-html="install_chrome"><a href="https://www.google.com/chrome/" target="_blank" rel="noopener">Google Chrome</a>, installé sur l'ordinateur.</li>
+      <li data-i18n-html="install_node"><a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js</a>, en version 22.22, 24.15 ou 26 et suivantes.</li>
+      <li data-i18n-html="install_git">Git, ou le dépôt téléchargé en ZIP depuis <a href="https://github.com/VesperLab-A11Y/Vesper-Transcript" target="_blank" rel="noopener">GitHub</a>.</li>
     </ul>
 
-    <h3>Les étapes</h3>
+    <h3 data-i18n="install_etapes">Les étapes</h3>
     <ol>
-      <li>Récupérez le code et ouvrez le dossier dans un terminal.
+      <li><span data-i18n="step_1">Récupérez le code et ouvrez le dossier dans un terminal.</span>
         <pre class="tr-code"><code>git clone https://github.com/VesperLab-A11Y/Vesper-Transcript.git
 cd Vesper-Transcript</code></pre></li>
-      <li>Installez les dépendances.
+      <li><span data-i18n="step_2">Installez les dépendances.</span>
         <pre class="tr-code"><code>npm install</code></pre></li>
-      <li>Lancez l'outil.
+      <li><span data-i18n="step_3">Lancez l'outil.</span>
         <pre class="tr-code"><code>npm start</code></pre></li>
-      <li>Ouvrez <code>http://localhost:4190</code> dans votre navigateur, collez l'adresse d'une page et lancez la lecture. Pour arrêter l'outil, appuyez sur <code>Ctrl+C</code> dans le terminal.</li>
+      <li data-i18n-html="step_4">Ouvrez <code>http://localhost:4190</code> dans votre navigateur, collez l'adresse d'une page et lancez la lecture. Pour arrêter l'outil, appuyez sur <code>Ctrl+C</code> dans le terminal.</li>
     </ol>
-    <p>La page ne répond qu'à votre ordinateur (<code>127.0.0.1</code>) : personne d'autre sur le réseau ne peut l'utiliser.</p>
+    <p data-i18n-html="install_p2">La page ne répond qu'à votre ordinateur (<code>127.0.0.1</code>) : personne d'autre sur le réseau ne peut l'utiliser.</p>
   </section>
 </main>
 
 <footer class="tr-footer">
-  <div>Vesper Transcript, conçu par <a href="https://vesperlab.dev/" target="_blank" rel="noopener">Vesper Lab</a></div>
-  <div>Lecture par <a href="https://github.com/guidepup/virtual-screen-reader" target="_blank" rel="noopener">Guidepup</a>, points à vérifier selon <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">WCAG 2.2</a></div>
-  <div><a href="https://github.com/VesperLab-A11Y/Vesper-Transcript" target="_blank" rel="noopener">Code source sur GitHub</a></div>
+  <div data-i18n-html="footer_1">Vesper Transcript, conçu par <a href="https://vesperlab.dev/" target="_blank" rel="noopener">Vesper Lab</a></div>
+  <div data-i18n-html="footer_2">Lecture par <a href="https://github.com/guidepup/virtual-screen-reader" target="_blank" rel="noopener">Guidepup</a>, points à vérifier selon <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">WCAG 2.2</a></div>
+  <div><a href="https://github.com/VesperLab-A11Y/Vesper-Transcript" target="_blank" rel="noopener" data-i18n="footer_3">Code source sur GitHub</a></div>
 </footer>
 
 <script>

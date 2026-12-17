@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="La lecture d'une page web par un lecteur d'écran virtuel, ligne par ligne, avec les points à vérifier. Outil libre à lancer sur votre ordinateur." data-i18n-attr="content:meta_desc">
 <title>Vesper Transcript</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -12,9 +13,10 @@
 <link rel="stylesheet" href="assets/vesper-nav/vesper-nav.css">
 <link rel="stylesheet" href="transcript.css">
 <script src="assets/vesper-nav/vesper-nav.js" defer></script>
+<script src="i18n.js" defer></script>
 </head>
 <body>
-<div class="skip-links"><a href="#contenu">Aller à la transcription</a></div>
+<div class="skip-links"><a href="#contenu" data-i18n="skip_app">Aller à la transcription</a></div>
 <!-- vesper-nav:start — en-tête partagé, GÉNÉRÉ par ~/Desktop/vesper-nav. Ne pas modifier ici. -->
 <header class="vl-header" id="vl-header" data-vl-theme-key="vl-theme">
   <div class="vl-header__inner">
@@ -36,7 +38,7 @@
             <li><a href="https://toolkit.vesperlab.dev/" data-vl="toolkit" data-vl-href="toolkit">Toolkit</a></li>
             <li><a href="https://compass.vesperlab.dev/" data-vl="compass" data-vl-href="compass">Compass</a></li>
             <li><a href="https://toolkit.vesperlab.dev/scan-results.html" data-vl="viewer" data-vl-href="viewer">Viewer</a></li>
-            <li><a href="https://transcript.vesperlab.dev/" data-vl="transcript" data-vl-href="transcript" aria-current="page">Transcript</a></li>
+            <li><a href="https://transcript.vesperlab.dev/?lang=fr" data-vl="transcript" data-vl-href="transcript" aria-current="page">Transcript</a></li>
           </ul>
         </li>
         <li class="vl-group">
@@ -50,6 +52,7 @@
         </ul>
       </nav>
       <div class="vl-tools">
+        <a class="vl-lang" href="?lang=en" lang="en" hreflang="en" aria-label="en, English version">en</a>
         <button type="button" class="vl-theme" aria-label="Passer au thème clair"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3"><circle cx="24" cy="24" r="16"/><path d="M24 8a16 16 0 0 1 0 32z" fill="currentColor" stroke="none"/></svg></button>
 
       </div>
@@ -59,26 +62,26 @@
 <!-- vesper-nav:end -->
 
 <div class="vl-title">
-  <p class="vl-title__kicker">Simulateur de lecteur d'écran</p>
+  <p class="vl-title__kicker" data-i18n="kicker">Simulateur de lecteur d'écran</p>
   <h1>Transcript</h1>
-  <p class="vl-title__lead">La lecture d'une page, ligne par ligne, telle qu'un lecteur d'écran l'annonce, avec les points à vérifier repérés au passage.</p>
+  <p class="vl-title__lead" data-i18n="lead">La lecture d'une page, ligne par ligne, telle qu'un lecteur d'écran l'annonce, avec les points à vérifier repérés au passage.</p>
 </div>
 
 <main id="contenu" class="tr-main">
   <section class="tr-info" aria-labelledby="titre-info">
-    <h2 id="titre-info">À propos de cet outil</h2>
-    <p>Vesper Transcript a été créé grâce au <a href="https://github.com/guidepup/virtual-screen-reader" target="_blank" rel="noopener">lecteur d'écran virtuel de Guidepup</a>, une bibliothèque libre qui lit l'arbre d'accessibilité d'une page et écrit les phrases qu'un lecteur d'écran annoncerait.</p>
-    <p><strong>Utilisation :</strong> Un Chrome sans fenêtre charge la page et exécute son JavaScript. Le lecteur virtuel la parcourt ensuite élément par élément, du début à la fin. L'outil repère au passage quelques points à vérifier : titres, champs, boutons, liens, images, repères et tableaux.</p>
+    <h2 id="titre-info" data-i18n="about_h">À propos de cet outil</h2>
+    <p data-i18n-html="about_p1">Vesper Transcript a été créé grâce au <a href="https://github.com/guidepup/virtual-screen-reader" target="_blank" rel="noopener">lecteur d'écran virtuel de Guidepup</a>, une bibliothèque libre qui lit l'arbre d'accessibilité d'une page et écrit les phrases qu'un lecteur d'écran annoncerait.</p>
+    <p data-i18n-html="about_p2"><strong>Utilisation :</strong> Un Chrome sans fenêtre charge la page et exécute son JavaScript. Le lecteur virtuel la parcourt ensuite élément par élément, du début à la fin. L'outil repère au passage quelques points à vérifier : titres, champs, boutons, liens, images, repères et tableaux.</p>
     <div class="tr-details">
-      <button type="button" class="tr-disc-btn" id="disc-limites" aria-expanded="false" aria-controls="panel-limites"><span>Limites : ce que cette transcription ne remplace pas</span><svg class="tr-chev" width="16" height="16" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M256,5.333C114.88,5.333,0,117.76,0,256s114.88,250.667,256,250.667S512,394.24,512,256S397.12,5.333,256,5.333z M256,485.333C126.613,485.333,21.333,382.4,21.333,256S126.613,26.667,256,26.667S490.667,129.493,490.667,256 S385.387,485.333,256,485.333z"/><path d="M401.6,178.453c-4.8-3.733-11.52-3.093-15.253,1.493L256,340.373L125.653,179.947c-3.733-4.587-10.453-5.227-15.04-1.493 s-5.227,10.453-1.493,15.04L247.787,364.16c3.733,4.587,10.453,5.227,15.04,1.6c0.533-0.427,1.067-0.96,1.6-1.6l138.667-170.667 C406.827,188.907,406.08,182.187,401.6,178.453z"/></svg></button>
+      <button type="button" class="tr-disc-btn" id="disc-limites" aria-expanded="false" aria-controls="panel-limites"><span data-i18n="limits_btn">Limites : ce que cette transcription ne remplace pas</span><svg class="tr-chev" width="16" height="16" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M256,5.333C114.88,5.333,0,117.76,0,256s114.88,250.667,256,250.667S512,394.24,512,256S397.12,5.333,256,5.333z M256,485.333C126.613,485.333,21.333,382.4,21.333,256S126.613,26.667,256,26.667S490.667,129.493,490.667,256 S385.387,485.333,256,485.333z"/><path d="M401.6,178.453c-4.8-3.733-11.52-3.093-15.253,1.493L256,340.373L125.653,179.947c-3.733-4.587-10.453-5.227-15.04-1.493 s-5.227,10.453-1.493,15.04L247.787,364.16c3.733,4.587,10.453,5.227,15.04,1.6c0.533-0.427,1.067-0.96,1.6-1.6l138.667-170.667 C406.827,188.907,406.08,182.187,401.6,178.453z"/></svg></button>
       <div class="tr-details__body" id="panel-limites" hidden>
-        <p><strong>Cette transcription ne remplace pas un test manuel au lecteur d'écran</strong> et n'a pas vocation à remplacer une vérification humaine. Elle montre ce que l'arbre d'accessibilité annonce, pas la voix exacte de VoiceOver, NVDA ou JAWS.</p>
+        <p data-i18n-html="limits_p1"><strong>Cette transcription ne remplace pas un test manuel au lecteur d'écran</strong> et n'a pas vocation à remplacer une vérification humaine. Elle montre ce que l'arbre d'accessibilité annonce, pas la voix exacte de VoiceOver, NVDA ou JAWS.</p>
         <ul>
-          <li>La page est lue dans un seul état, sans menu ouvert ni fenêtre modale.</li>
-          <li>Le contenu des iframes n'est pas lu, ni celui des pages derrière une connexion.</li>
-          <li>Les points à vérifier sont des pistes, pas des verdicts de conformité.</li>
+          <li data-i18n="limits_li1">La page est lue dans un seul état, sans menu ouvert ni fenêtre modale.</li>
+          <li data-i18n="limits_li2">Le contenu des iframes n'est pas lu, ni celui des pages derrière une connexion.</li>
+          <li data-i18n="limits_li3">Les points à vérifier sont des pistes, pas des verdicts de conformité.</li>
         </ul>
-        <p>Cet outil devrait toujours être utilisé en parallèle d'un test manuel guidé<!-- RESSOURCE À AJOUTER ICI (lien vers un guide de test manuel) -->, idéalement mené par une personne concernée, ou d'un <a href="https://vesperlab.dev/diagnostic-accessibilite/">diagnostic professionnel</a>.</p>
+        <p data-i18n-html="limits_p2">Cet outil devrait toujours être utilisé en parallèle d'un test manuel guidé, idéalement mené par une personne concernée, ou d'un <a href="https://vesperlab.dev/diagnostic-accessibilite/">diagnostic professionnel</a>.</p>
       </div>
     </div>
   </section>
@@ -88,47 +91,47 @@
 
     
 
-    <label for="adresse">Adresse de la page</label>
-    <input id="adresse" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://exemple.org/contact" aria-describedby="aide-adresse" required>
-    <p id="aide-adresse" class="tr-aide">Adresse complète, avec https://. La lecture dure de 5 à 30 secondes.</p>
+    <label for="adresse" data-i18n="form_label">Adresse de la page</label>
+    <input id="adresse" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://exemple.org/contact" data-i18n-attr="placeholder:form_placeholder" aria-describedby="aide-adresse" required>
+    <p id="aide-adresse" class="tr-aide" data-i18n="form_help">Adresse complète, avec https://. La lecture dure de 5 à 30 secondes.</p>
     <div class="tr-actions">
-      <button type="submit" id="lire" class="tr-btn tr-btn--primary">Lire la page</button>
-      <button type="button" id="effacer" class="tr-btn tr-btn--ghost">Effacer</button>
+      <button type="submit" id="lire" class="tr-btn tr-btn--primary" data-i18n="btn_lire">Lire la page</button>
+      <button type="button" id="effacer" class="tr-btn tr-btn--ghost" data-i18n="btn_effacer">Effacer</button>
     </div>
   </form>
 
   <div id="etat" role="status" aria-live="polite"></div>
 
   <section id="resultat" hidden aria-labelledby="titre-resultat">
-    <h2 id="titre-resultat" tabindex="-1">Résultat</h2>
+    <h2 id="titre-resultat" tabindex="-1" data-i18n="result_h">Résultat</h2>
     <p id="resume" class="tr-aide"></p>
 
     <div class="tr-groupe">
-      <h3 id="titre-alertes">Points à vérifier</h3>
+      <h3 id="titre-alertes" data-i18n="alerts_h">Points à vérifier</h3>
       <ul id="alertes" class="alertes" aria-labelledby="titre-alertes"></ul>
     </div>
 
     <div class="tr-groupe tr-card">
-      <h3>Transcription à copier</h3>
+      <h3 data-i18n="copy_h">Transcription à copier</h3>
       <div class="tr-options">
         <fieldset>
-          <legend>Libellés</legend>
-          <label><input type="radio" name="langue" value="fr" checked> Français</label>
-          <label><input type="radio" name="langue" value="en"> Anglais (phrases brutes du lecteur)</label>
+          <legend data-i18n="legend_labels">Libellés</legend>
+          <label><input type="radio" name="langue" value="fr" checked> <span data-i18n="opt_fr">Français</span></label>
+          <label><input type="radio" name="langue" value="en"> <span data-i18n="opt_en">Anglais (phrases brutes du lecteur)</span></label>
         </fieldset>
         <fieldset>
-          <legend>Format</legend>
-          <label><input type="radio" name="format" value="texte" checked> Texte</label>
-          <label><input type="radio" name="format" value="markdown"> Markdown</label>
-          <label><input type="radio" name="format" value="annexe"> Annexe Vesper</label>
+          <legend data-i18n="legend_format">Format</legend>
+          <label><input type="radio" name="format" value="texte" checked> <span data-i18n="fmt_texte">Texte</span></label>
+          <label><input type="radio" name="format" value="markdown"> <span data-i18n="fmt_markdown">Markdown</span></label>
+          <label><input type="radio" name="format" value="annexe"> <span data-i18n="fmt_annexe">Annexe Vesper</span></label>
         </fieldset>
       </div>
 
-      <label for="sortie" class="tr-aide">Contenu (lecture seule)</label>
+      <label for="sortie" class="tr-aide" data-i18n="sortie_label">Contenu (lecture seule)</label>
       <textarea id="sortie" rows="22" readonly></textarea>
       <div class="tr-actions tr-actions--droite">
-        <button type="button" id="copier" class="tr-btn tr-btn--primary">Copier</button>
-        <button type="button" id="telecharger" class="tr-btn tr-btn--ghost">Télécharger</button>
+        <button type="button" id="copier" class="tr-btn tr-btn--primary" data-i18n="btn_copier">Copier</button>
+        <button type="button" id="telecharger" class="tr-btn tr-btn--ghost" data-i18n="btn_telecharger">Télécharger</button>
       </div>
     </div>
   </section>
@@ -136,9 +139,9 @@
 </main>
 
 <footer class="tr-footer">
-  <div>Vesper Transcript, conçu par <a href="https://vesperlab.dev/" target="_blank" rel="noopener">Vesper Lab</a></div>
-  <div>Lecture par <a href="https://github.com/guidepup/virtual-screen-reader" target="_blank" rel="noopener">Guidepup</a>, points à vérifier selon <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">WCAG 2.2</a></div>
-  <div><a href="https://github.com/VesperLab-A11Y/Vesper-Transcript" target="_blank" rel="noopener">Code source sur GitHub</a></div>
+  <div data-i18n-html="footer_1">Vesper Transcript, conçu par <a href="https://vesperlab.dev/" target="_blank" rel="noopener">Vesper Lab</a></div>
+  <div data-i18n-html="footer_2">Lecture par <a href="https://github.com/guidepup/virtual-screen-reader" target="_blank" rel="noopener">Guidepup</a>, points à vérifier selon <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">WCAG 2.2</a></div>
+  <div><a href="https://github.com/VesperLab-A11Y/Vesper-Transcript" target="_blank" rel="noopener" data-i18n="footer_3">Code source sur GitHub</a></div>
 </footer>
 
 <script>
@@ -149,6 +152,9 @@
   let controleur = null;
 
   const choix = (nom) => document.querySelector(`input[name="${nom}"]:checked`).value;
+  // Textes de l'interface dans la langue choisie (voir i18n.js, chargé après ce script).
+  const t = (cle, vars) => TrI18n.t(cle, vars);
+  const langueUI = () => TrI18n.getLang();
 
   function dire(texte, erreur = false) {
     etat.textContent = texte;
@@ -171,10 +177,11 @@
     const b = document.createElement("button");
     b.type = "button";
     b.className = "tr-voir";
-    b.innerHTML = LOUPE + "<span>Voir</span>";
+    b.innerHTML = LOUPE + "<span></span>";
+    b.querySelector("span").textContent = t("voir");
     const majNom = () => b.setAttribute("aria-label", lignes.length === 1
-      ? `Voir la ligne ${lignes[0]} dans la transcription`
-      : `Voir la ligne ${lignes[i]} dans la transcription (${i + 1} sur ${lignes.length})`);
+      ? t("voir_aria", { n: lignes[0] })
+      : t("voir_aria_n", { n: lignes[i], i: i + 1, total: lignes.length }));
     majNom();
     b.addEventListener("click", () => {
       allerALaLigne(lignes[i]);
@@ -221,7 +228,7 @@
       const m = new RegExp(`^ *${n}  `, "m").exec(texte);
       if (m) { debut = m.index; fin = texte.indexOf("\n", debut); }
     }
-    if (debut === -1) { dire(`Ligne ${n} introuvable dans cette sortie.`, true); return; }
+    if (debut === -1) { dire(t("ligne_introuvable", { n }), true); return; }
     if (fin === -1) fin = texte.length;
 
     sortie.scrollIntoView({ block: "center" });
@@ -229,19 +236,23 @@
     sortie.setSelectionRange(debut, fin);
     const hauteurLigne = parseFloat(getComputedStyle(sortie).lineHeight) || 20;
     sortie.scrollTop = Math.max(0, hauteurJusqua(texte, debut) - 2 * hauteurLigne);
-    dire(`Ligne ${n} sélectionnée dans la transcription.`);
+    dire(t("ligne_selectionnee", { n }));
   }
 
-  function afficherResultat(d) {
-    donnees = d;
-    $("titre-resultat").textContent = d.titre || "Résultat";
+  // Dessine le résultat dans la langue de l'interface. Rappelé quand la langue change :
+  // le serveur a déjà renvoyé les textes des points à vérifier dans les deux langues.
+  function rendre() {
+    const d = donnees;
+    if (!d) return;
+    const lg = langueUI();
+    $("titre-resultat").textContent = d.titre || t("result_h");
     const secondes = Math.max(1, Math.round(d.dureeMs / 1000));
-    $("resume").textContent = `${d.lignes} lignes lues, ${d.alertes.length} point(s) à vérifier, en ${secondes} s. Adresse lue : ${d.urlFinale}`;
+    $("resume").textContent = t("resume", { lignes: d.lignes, alertes: d.alertes.length, s: secondes, url: d.urlFinale });
     const liste = $("alertes");
     liste.textContent = "";
     if (d.alertes.length === 0) {
       const li = document.createElement("li");
-      li.textContent = "Aucun point repéré automatiquement. Cela ne veut pas dire que la page est conforme.";
+      li.textContent = t("aucune_alerte");
       liste.appendChild(li);
     }
     for (const a of d.alertes) {
@@ -250,14 +261,19 @@
       texte.className = "tr-alerte__texte";
       const ou = document.createElement("strong");
       const l = a.lignes || [];
-      ou.textContent = l.length === 0 ? "Page : "
-        : l.length === 1 ? `Ligne ${l[0]} : `
-        : `Lignes ${l.slice(0, 15).join(", ")}${l.length > 15 ? ", …" : ""} : `;
-      texte.append(ou, a.texte + (a.sc ? ` (WCAG ${a.sc})` : ""));
+      ou.textContent = l.length === 0 ? t("ou_page")
+        : l.length === 1 ? t("ou_ligne", { n: l[0] })
+        : t("ou_lignes", { liste: l.slice(0, 15).join(", ") + (l.length > 15 ? ", …" : "") });
+      texte.append(ou, (a.textes ? a.textes[lg] : a.texte) + (a.sc ? ` (WCAG ${a.sc})` : ""));
       li.appendChild(texte);
       if (l.length > 0) li.appendChild(boutonVoir(l));
       liste.appendChild(li);
     }
+  }
+
+  function afficherResultat(d) {
+    donnees = d;
+    rendre();
     afficherSortie();
     resultat.hidden = false;
   }
@@ -265,22 +281,22 @@
   formulaire.addEventListener("submit", async (e) => {
     e.preventDefault();
     const valeur = adresse.value.trim();
-    if (!valeur) { dire("Collez d'abord une adresse.", true); adresse.focus(); return; }
+    if (!valeur) { dire(t("err_adresse"), true); adresse.focus(); return; }
     bouton.disabled = true;
     resultat.hidden = true;
-    dire("Lecture en cours, cela peut prendre jusqu'à 30 secondes…");
+    dire(t("lecture_en_cours"));
     controleur = new AbortController();
     try {
       const rep = await fetch("/api/transcrire", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ url: valeur }),
+        body: JSON.stringify({ url: valeur, langue: langueUI() }),
         signal: controleur.signal,
       });
       const corps = await rep.json();
-      if (!rep.ok) throw new Error(corps.erreur || "La lecture a échoué.");
+      if (!rep.ok) throw new Error(corps.erreur || t("lecture_echec"));
       afficherResultat(corps);
-      dire(`Lecture terminée : ${corps.lignes} lignes, ${corps.alertes.length} point(s) à vérifier.`);
+      dire(t("lecture_finie", { lignes: corps.lignes, alertes: corps.alertes.length }));
       $("titre-resultat").focus();
     } catch (err) {
       if (err.name === "AbortError") return; // lecture annulée par « Effacer »
@@ -301,6 +317,11 @@
     });
   });
 
+  // Les libellés de l'export suivent la langue de l'interface (on peut ensuite les changer à la main).
+  function choisirLibelles(lg) {
+    document.querySelector(`input[name="langue"][value="${lg}"]`).checked = true;
+  }
+
   // Effacer : on repart de zéro (adresse, résultat, choix de format et de langue).
   $("effacer").addEventListener("click", () => {
     if (controleur) controleur.abort();
@@ -310,14 +331,21 @@
     $("alertes").textContent = "";
     $("resume").textContent = "";
     resultat.hidden = true;
-    document.querySelector('input[name="langue"][value="fr"]').checked = true;
+    choisirLibelles(langueUI());
     document.querySelector('input[name="format"][value="texte"]').checked = true;
     bouton.disabled = false;
-    dire("Champ et résultat effacés. Vous pouvez coller une nouvelle adresse.");
+    dire(t("efface"));
     adresse.focus();
   });
 
   document.querySelectorAll('input[name="langue"], input[name="format"]').forEach((r) => r.addEventListener("change", afficherSortie));
+
+  // i18n.js est chargé (différé) avant DOMContentLoaded : la langue est déjà appliquée ici.
+  // Un changement de langue (pastille de l'en-tête) redessine le résultat et aligne les libellés d'export.
+  document.addEventListener("DOMContentLoaded", () => {
+    choisirLibelles(langueUI());
+    TrI18n.onChange((lg) => { choisirLibelles(lg); rendre(); afficherSortie(); });
+  });
 
   $("copier").addEventListener("click", async () => {
     try {
@@ -326,7 +354,7 @@
       sortie.select();
       document.execCommand("copy");
     }
-    dire("Copié dans le presse-papiers.");
+    dire(t("copie"));
   });
 
   $("telecharger").addEventListener("click", () => {
@@ -339,7 +367,7 @@
     document.body.appendChild(lien);
     lien.click();
     lien.remove();
-    dire("Fichier téléchargé.");
+    dire(t("telecharge"));
   });
 </script>
 </body>

@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { transcrire } from "../src/transcrire.mjs";
 import { enTexte, enMarkdown, enAnnexe } from "../src/formats.mjs";
 import { enFrancais } from "../src/francais.mjs";
+import { messageErreur } from "../src/messages.mjs";
 
 const html = fs.readFileSync(fileURLToPath(new URL("./page-riche.html", import.meta.url)));
 const serveur = http.createServer((q, r) => {
@@ -61,7 +62,23 @@ try {
   assert.equal(annexe.format, "vesper-annexe");
   assert.equal(annexe.tables[1].rows.length, r.transcription.length);
 
-  // Adresse invalide : message clair.
+  // Anglais : alertes, en-têtes et annexe dans la langue demandée, phrases brutes du lecteur.
+  assert.ok(r.alertes.every((a) => a.textes.fr && a.textes.en), "chaque alerte a ses deux textes");
+  assert.match(r.alertes.find((a) => a.code === "h1-absent").textes.en, /No level 1 heading/);
+  assert.match(enTexte(r, "en"), /SCREEN READER TRANSCRIPT/);
+  assert.match(enTexte(r, "en"), /POINTS TO CHECK/);
+  assert.match(enTexte(r, "en"), /heading, Un titre 2 sans h1, level 2/, "phrases brutes en anglais");
+  assert.match(enMarkdown(r, "en"), /### Points to check/);
+  assert.doesNotMatch(enTexte(r, "en"), /Points à vérifier|Aucun titre/, "aucun français dans l'export anglais");
+  const annexeEn = enAnnexe(r, "en");
+  assert.equal(annexeEn.lang, "en");
+  assert.equal(annexeEn.tables[0].title, "Points to check");
+  assert.equal(enAnnexe(r).lang, "fr");
+
+  // Adresse invalide : message clair, dans les deux langues.
+  assert.equal(messageErreur(await transcrire("pas une adresse").catch((e) => e), "en"), "This address is not valid. Paste a full URL, starting with https://");
+  assert.match(messageErreur(new Error("net::ERR_NAME_NOT_RESOLVED at x"), "en"), /unknown domain/);
+  assert.match(messageErreur(new Error("net::ERR_NAME_NOT_RESOLVED at x"), "fr"), /nom de domaine inconnu/);
   await assert.rejects(() => transcrire("pas une adresse"), /pas valide/);
   await assert.rejects(() => transcrire("file:///etc/passwd"), /http et https/);
 

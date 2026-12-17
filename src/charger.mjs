@@ -11,21 +11,30 @@
 
 import { chromium } from "playwright-core";
 
+// Erreur prévue : le message est en français, le `code` permet au serveur
+// de la dire dans la langue de l'interface (voir messages.mjs).
+export class ErreurPrevue extends Error {
+  constructor(code, message) {
+    super(message);
+    this.code = code;
+  }
+}
+
 // Adresses refusées : on ne lit que le web public en http(s).
 export function verifierUrl(texte) {
   let url;
   try {
     url = new URL(texte.trim());
   } catch {
-    throw new Error("Cette adresse n'est pas valide. Collez une URL complète, avec https://");
+    throw new ErreurPrevue("adresse-invalide", "Cette adresse n'est pas valide. Collez une URL complète, avec https://");
   }
   if (!["http:", "https:"].includes(url.protocol)) {
-    throw new Error("Seules les adresses http et https sont acceptées.");
+    throw new ErreurPrevue("protocole", "Seules les adresses http et https sont acceptées.");
   }
   return url;
 }
 
-export async function chargerPage(urlTexte, { delaiMs = 30000 } = {}) {
+export async function chargerPage(urlTexte, { delaiMs = 30000, locale = "fr-CA" } = {}) {
   const url = verifierUrl(urlTexte);
 
   // channel "chrome" = le Google Chrome déjà installé sur le Mac.
@@ -33,7 +42,8 @@ export async function chargerPage(urlTexte, { delaiMs = 30000 } = {}) {
   const navigateur = await chromium.launch({ channel: "chrome", headless: true });
   try {
     const contexte = await navigateur.newContext({
-      locale: "fr-CA",
+      // La page est demandée dans la langue de l'interface (en-tête Accept-Language).
+      locale,
       viewport: { width: 1280, height: 900 },
     });
     const page = await contexte.newPage();

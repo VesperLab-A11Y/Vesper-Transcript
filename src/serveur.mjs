@@ -9,6 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { transcrire } from "./transcrire.mjs";
 import { enTexte, enMarkdown, enAnnexe } from "./formats.mjs";
+import { messageErreur, messageSimple, langueDemandee } from "./messages.mjs";
 
 const PORT = Number(process.env.PORT) || 4190;
 const HOTE = "127.0.0.1";
@@ -49,14 +50,17 @@ function origineAcceptee(req) {
 }
 
 const serveur = http.createServer(async (req, res) => {
+  let langue = "fr";
   try {
     if (!origineAcceptee(req)) { res.writeHead(403); res.end("Refusé"); return; }
     const url = new URL(req.url, `http://${req.headers.host}`);
 
     if (req.method === "POST" && url.pathname === "/api/transcrire") {
       const corps = JSON.parse((await lireCorps(req)) || "{}");
-      if (!corps.url) return repondreJson(res, 400, { erreur: "Collez d'abord une adresse." });
-      const r = await transcrire(String(corps.url));
+      // `langue` = langue de l'interface : messages d'erreur, et langue demandée à la page lue.
+      langue = langueDemandee(corps.langue);
+      if (!corps.url) return repondreJson(res, 400, { erreur: messageSimple("adresse-manquante", langue) });
+      const r = await transcrire(String(corps.url), { langue });
       return repondreJson(res, 200, {
         titre: r.titre, urlFinale: r.urlFinale, date: r.date, dureeMs: r.dureeMs, tronque: r.tronque,
         lignes: r.transcription.length,
@@ -83,20 +87,8 @@ const serveur = http.createServer(async (req, res) => {
 
     res.writeHead(405); res.end("Méthode non permise");
   } catch (erreur) {
-    // Les messages des erreurs prévues (adresse invalide) sont lisibles tels quels.
-    // Pour le reste (Chrome introuvable, site injoignable), on explique en français.
-    let message = erreur.message || "Erreur inconnue.";
-    if (/Executable doesn't exist|Chromium distribution|chrome.*not found/i.test(message)) {
-      message = "Google Chrome est introuvable sur ce Mac. Installez-le, puis réessayez.";
-    } else if (/net::ERR_NAME_NOT_RESOLVED/.test(message)) {
-      message = "Ce site est introuvable (nom de domaine inconnu). Vérifiez l'adresse.";
-    } else if (/net::ERR_CONNECTION_REFUSED/.test(message)) {
-      message = "Le site refuse la connexion (le serveur est-il démarré ?).";
-    } else if (/Timeout/i.test(message)) {
-      message = "Le site met trop de temps à répondre (plus de 30 secondes).";
-    } else if (/net::ERR_/.test(message)) {
-      message = "Impossible d'ouvrir cette page (" + (message.match(/net::ERR_\w+/) || ["erreur réseau"])[0] + ").";
-    }
+    // Chaque erreur est dite dans la langue de l'interface (voir messages.mjs).
+    const message = messageErreur(erreur, langue);
     repondreJson(res, 500, { erreur: message });
   }
 });

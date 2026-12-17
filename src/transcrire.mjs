@@ -36,9 +36,9 @@ function exposerGlobales(fenetre) {
   }
 }
 
-async function lire(urlTexte) {
+async function lire(urlTexte, { langue = "fr" } = {}) {
   const debut = Date.now();
-  const page = await chargerPage(urlTexte);
+  const page = await chargerPage(urlTexte, { locale: langue === "en" ? "en-CA" : "fr-CA" });
 
   // runScripts non activé : jsdom ne lance AUCUN script de la page.
   const dom = new JSDOM(page.html, { url: page.urlFinale });

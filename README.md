@@ -55,7 +55,8 @@ npm test
 - `src/phrases.mjs`, `src/francais.mjs`: phrase parsing and translation
 - `src/alertes.mjs`: points to check
 - `src/formats.mjs`: text, Markdown, Vesper appendix
-- `src/serveur.mjs`, `public/`: local server and the tool's page
+- `src/serveur.mjs`, `src/messages.mjs`, `public/`: local server, its error messages (French and English) and the tool's page
+- `public/i18n.js`: interface texts in both languages, copied as is to `docs/i18n.js` (copy it again after any change)
 - `docs/`: presentation page published with GitHub Pages (`CNAME`, copies of the style tokens, the shared header and the favicon)
 - `test/essai.mjs`: `npm test`
 
@@ -118,7 +119,8 @@ npm test
 - `src/phrases.mjs`, `src/francais.mjs` : analyse et traduction des phrases
 - `src/alertes.mjs` : points à vérifier
 - `src/formats.mjs` : texte, Markdown, annexe Vesper
-- `src/serveur.mjs`, `public/` : serveur local et page de l'outil
+- `src/serveur.mjs`, `src/messages.mjs`, `public/` : serveur local, ses messages d'erreur (français et anglais) et page de l'outil
+- `public/i18n.js` : textes de l'interface dans les deux langues, recopié tel quel dans `docs/i18n.js` (à recopier après chaque modification)
 - `docs/` : page de présentation publiée sur GitHub Pages (`CNAME`, copies des jetons de style, de la barre commune et du favicon)
 - `test/essai.mjs` : `npm test`
 

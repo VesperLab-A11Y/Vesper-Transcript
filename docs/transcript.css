@@ -1,0 +1,132 @@
+/* Vesper Transcript : mise en page de l'outil, uniquement avec les jetons Vesper
+   (assets/tokens.css, copie de celui du Toolkit). Aucune couleur en dur. */
+
+*{ box-sizing:border-box; }
+body{
+  margin:0; background:var(--surface-page); color:var(--text-body);
+  font-family:var(--font-body); font-size:var(--font-size-body); line-height:var(--leading-body);
+}
+
+.skip-links a{
+  position:absolute; left:var(--space-6); top:-100px; z-index:10;
+  padding:var(--space-4) var(--space-6); border-radius:var(--radius-md);
+  background:var(--accent); color:var(--accent-on); font-weight:700; text-decoration:none;
+}
+.skip-links a:focus{ top:var(--space-4); }
+
+a{ color:var(--link); }
+a:hover{ color:var(--link-hover); }
+:focus-visible{ outline:2px solid var(--focus-ring); outline-offset:2px; }
+
+.tr-main{ max-width:64rem; margin:0 auto; padding:var(--space-8) clamp(var(--space-6), 5vw, 4rem) var(--space-16); }
+.tr-main h2{ margin:var(--space-10) 0 var(--space-2); font-family:var(--font-display); font-size:var(--font-size-h2); font-weight:600; line-height:var(--leading-heading); }
+.tr-main h3{ margin:0 0 var(--space-3); font-family:var(--font-display); font-size:var(--font-size-ui-h2); font-weight:600; }
+.tr-groupe{ margin-top:var(--space-8); }
+
+.tr-card{
+  border:1px solid var(--border-default); border-radius:var(--radius-lg);
+  background:var(--surface-card); padding:var(--space-7) var(--space-8);
+}
+.tr-aide{ margin:var(--space-3) 0 0; color:var(--text-muted); font-size:var(--font-size-ui-body-sm); }
+label, legend{ font-weight:700; font-size:var(--font-size-ui-body); }
+
+input[type="url"], textarea{
+  width:100%; margin-top:var(--space-3); padding:var(--space-4) var(--space-5);
+  color:var(--text-body); background:var(--surface-input);
+  border:1px solid var(--border-strong); border-radius:var(--radius-md);
+  font:var(--font-size-ui-body)/1.5 var(--font-body);
+}
+input[type="url"]{ min-height:var(--min-hit); }
+input[type="url"]::placeholder{ color:var(--text-faint); }
+textarea{
+  font-family:var(--font-mono); font-size:var(--font-size-ui-body-sm); resize:vertical;
+}
+input[type="url"]:focus-visible, textarea:focus-visible{ outline:2px solid var(--focus-ring); outline-offset:1px; }
+
+.tr-actions{ display:flex; flex-wrap:wrap; gap:var(--space-5); align-items:center; margin-top:var(--space-6); }
+.tr-actions--droite{ justify-content:flex-end; }
+.tr-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:var(--space-3);
+  min-height:var(--min-hit); padding:0 var(--space-7); border-radius:var(--radius-md);
+  font:700 var(--font-size-ui-body-sm)/1 var(--font-body); cursor:pointer;
+  border:1px solid var(--border-strong); background:transparent; color:var(--text-body);
+}
+.tr-btn:hover{ border-color:var(--text-muted); }
+.tr-btn--primary{ border-color:var(--accent); background:var(--accent); color:var(--accent-on); }
+.tr-btn--primary:hover{ border-color:var(--accent); filter:brightness(1.06); }
+.tr-btn[disabled]{ opacity:.6; cursor:progress; }
+
+#etat{ min-height:1.6em; margin-top:var(--space-6); font-weight:700; color:var(--accent); font-size:var(--font-size-ui-body); }
+#etat.erreur{
+  color:var(--severity-critical-fg); background:var(--severity-critical-bg);
+  border-left:4px solid var(--severity-critical-line); border-radius:var(--radius-md);
+  padding:var(--space-4) var(--space-6);
+}
+
+/* Points à vérifier : jetons de gravité « modérée », le texte porte le sens (pas la couleur seule). */
+.alertes{ list-style:none; margin:0; padding:0; display:grid; gap:var(--space-3); }
+.alertes li{
+  background:var(--severity-moderate-bg); color:var(--severity-moderate-fg);
+  border-left:4px solid var(--severity-moderate-line); border-radius:var(--radius-md);
+  padding:var(--space-4) var(--space-6); font-size:var(--font-size-ui-body);
+}
+.alertes strong{ color:var(--text-body); }
+
+.tr-options{ display:flex; flex-wrap:wrap; gap:var(--space-5) var(--space-10); margin:var(--space-4) 0 var(--space-6); }
+fieldset{ border:0; padding:0; margin:0; }
+fieldset label{ display:inline-flex; align-items:center; gap:var(--space-3); min-height:var(--min-hit); margin-right:var(--space-6); font-weight:400; font-size:var(--font-size-ui-body); }
+input[type="radio"]{ width:1.1rem; height:1.1rem; accent-color:var(--accent); }
+
+/* Bloc « À propos » : texte simple, sans cadre */
+.tr-info{ margin-bottom:var(--space-10); max-width:46rem; }
+.tr-info h2{ margin-top:0; }
+.tr-info p{ margin:var(--space-4) 0; color:var(--text-secondary); font-size:var(--font-size-body-sm); text-wrap:pretty; }
+.tr-info strong{ color:var(--text-body); }
+
+/* Aide dépliable « Limites » : recopiée du Toolkit (.tk-details), préfixe tr- */
+.tr-details{ border:1px solid var(--border-default); border-radius:var(--radius-lg); background:var(--surface-card); margin-top:var(--space-8); }
+.tr-disc-btn{ appearance:none; width:100%; background:transparent; border:0; color:inherit; text-align:left; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:var(--space-4); min-height:var(--min-hit); padding:var(--space-5) var(--space-7); font-family:var(--font-display); font-size:var(--font-size-body-sm); font-weight:600; border-radius:var(--radius-lg); }
+.tr-chev{ display:block; flex:none; transition:transform .15s ease; }
+.tr-disc-btn[aria-expanded="true"] .tr-chev{ transform:rotate(180deg); }
+@media (prefers-reduced-motion:reduce){ .tr-chev{ transition:none; } }
+.tr-details__body[hidden]{ display:none; }
+.tr-details__body{ padding:var(--space-5) var(--space-7) var(--space-8); border-top:1px solid var(--border-default); color:var(--text-secondary); font-size:var(--font-size-ui-body-sm); }
+.tr-info .tr-details__body p{ margin:var(--space-3) 0; color:var(--text-secondary); font-size:var(--font-size-ui-body-sm); }
+.tr-details__body strong{ color:var(--text-body); }
+.tr-details__body ul{ padding-left:22px; margin:var(--space-3) 0; }
+.tr-details__body li{ margin-bottom:var(--space-3); }
+
+/* Points à vérifier : texte à gauche, bouton « Voir » (loupe) à droite */
+.alertes li{ display:flex; align-items:center; justify-content:space-between; gap:var(--space-5); flex-wrap:wrap; }
+.tr-alerte__texte{ flex:1 1 18rem; min-width:0; }
+.tr-voir{
+  flex:none; display:inline-flex; align-items:center; gap:var(--space-2);
+  min-height:var(--min-hit); padding:0 var(--space-5); border-radius:var(--radius-md);
+  border:1px solid currentColor; background:transparent; color:inherit;
+  font:700 var(--font-size-ui-body-sm)/1 var(--font-body); cursor:pointer;
+}
+.tr-voir:hover{ background:var(--surface-raised); color:var(--text-body); }
+
+/* Pied de page, même forme que celui du Toolkit */
+.tr-footer{ max-width:64rem; margin:0 auto; padding:var(--space-8) clamp(var(--space-6), 5vw, 4rem) var(--space-10); border-top:1px solid var(--border-default); display:flex; flex-direction:column; gap:var(--space-2); font-size:var(--font-size-caption); color:var(--text-muted); text-align:center; align-items:center; }
+.tr-footer a{ margin:0 var(--space-1); }
+
+[hidden]{ display:none !important; }
+@media (max-width:480px){
+  .tr-card{ padding:var(--space-6); }
+  .tr-actions{ flex-direction:column; align-items:stretch; }
+}
+@media print{ .vl-header, .skip-links, .tr-footer{ display:none; } }
+
+/* Page de présentation (GitHub Pages) : étapes d'installation */
+.tr-info ol{ margin:var(--space-4) 0; padding-left:22px; color:var(--text-secondary); font-size:var(--font-size-body-sm); }
+.tr-info ol li, .tr-info ul li{ margin-bottom:var(--space-4); }
+.tr-info ul{ margin:var(--space-4) 0; padding-left:22px; color:var(--text-secondary); font-size:var(--font-size-body-sm); }
+.tr-code{
+  margin:var(--space-3) 0 0; padding:var(--space-4) var(--space-5);
+  background:var(--surface-input); color:var(--text-body);
+  border:1px solid var(--border-default); border-radius:var(--radius-md);
+  font-family:var(--font-mono); font-size:var(--font-size-ui-body-sm); line-height:1.5;
+  white-space:pre-wrap; overflow-wrap:anywhere;
+}
+.tr-info code{ font-family:var(--font-mono); font-size:.92em; }
